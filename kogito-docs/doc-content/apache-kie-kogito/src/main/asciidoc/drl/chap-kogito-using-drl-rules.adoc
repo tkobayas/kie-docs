@@ -223,7 +223,7 @@ rule "tooHot"
 when
     $temp : /temperature[value >= 80]
 then
-    alertData.append(new Alert("HIGH", "Temperature exceeds threshold: " + $temp.value));
+    alertData.append(new Alert("HIGH", "Temperature exceeds threshold: " + $temp.getValue()));
 end
 ----
 
@@ -369,7 +369,7 @@ rule "tooHot"
   when
     $temp : /temperature[value >= 80]
   then
-    alertData.append(new Alert("HIGH", "Temperature exceeds threshold: " + $temp.value));
+    alertData.append(new Alert("HIGH", "Temperature exceeds threshold: " + $temp.getValue()));
 end
 ----
 
@@ -389,13 +389,15 @@ rule "tooHot"
   when
     $temp : /temperature[value >= 80]
   then
-    alertData.append(new Alert("HIGH", "Temperature exceeds threshold: " + $temp.value));
+    alertData.set(new Alert("HIGH", "Temperature exceeds threshold: " + $temp.getValue()));
 end
 ----
 
 In the relevant business process in a BPMN 2.0 process modeler, you select the business rule task and for the *Implementation/Execution* property, you set the rule language to `DRL` and the rule flow group to `unit:com.acme.MonitoringService`.
 
 This rule unit syntax specifies that you are using the `com.acme.MonitoringService` rule unit instead of a traditional rule flow group. This is the rule unit that you referenced in the example DRL file. When you build the project, the business process implicitly declares the rule unit as part of the business rule task to execute the DRL file.
+
+In the implicitly declared rule unit, each process variable is exposed as a `SingletonStore` data source with the same name. Therefore, the example rule uses `alertData.set(...)` instead of `alertData.append(...)`.
 
 [id="con-drl-imports_{context}"]
 === Import statements in DRL
@@ -1115,12 +1117,12 @@ Example: `duration 10000`
 
 Example: `timer ( int: 30s 5m )`  (every 5 minutes after a 30-second delay)
 
-         `timer ( cron:* 0/15 * * * ? )`  (every 15 minutes)
+         `timer ( cron:0 0/15 * * * ? )`  (every 15 minutes)
 
 |`calendar`
 |A calendar definition for scheduling the rule.
 
-Example: `calendars "* * 0-7,18-23 ? * *"`  (exclude non-business hours)
+Example: `calendars "weekday"`  (a calendar registered in the KIE session with the name `weekday`)
 
 |`auto-focus`
 |A Boolean value, applicable only to rules within agenda groups. When the option is selected, the next time the rule is activated, a focus is automatically given to the agenda group to which the rule is assigned.
@@ -1170,7 +1172,7 @@ timer ( int: 30s 5m )
 [source]
 ----
 // Run every 15 minutes
-timer ( cron:* 0/15 * * * ? )
+timer ( cron:0 0/15 * * * ? )
 ----
 
 Interval timers follow the semantics of `java.util.Timer` objects, with an initial delay and an optional repeat interval. Cron timers follow standard Unix cron expressions.
@@ -1181,7 +1183,7 @@ The following example DRL rule uses a cron timer to send an SMS text message eve
 [source]
 ----
 rule "Send SMS message every 15 minutes"
-  timer ( cron:* 0/15 * * * ? )
+  timer ( cron:0 0/15 * * * ? )
   when
     $a : Alarm( on == true )
   then
@@ -3082,7 +3084,7 @@ end
 
 ==== Legacy rule attributes
 
-The following attributes were used in earlier versions of the {DECISION_ENGINE} to provide grouping of rules across a rule base. These attributes are superseded by DRL rule units and are only available for backward compatibility reasons. If you need to group your rules, use DRL rule units as a clearer and simpler grouping method.
+The following attributes were used in earlier versions of the {DECISION_ENGINE} to provide grouping of rules across a rule base. These attributes are superseded by DRL rule units and are only available for backward compatibility reasons. They apply only to rules that are not part of a rule unit. If you need to group your rules, use DRL rule units as a clearer and simpler grouping method.
 
 .Legacy rule attributes
 [cols="30%,70%", options="header"]

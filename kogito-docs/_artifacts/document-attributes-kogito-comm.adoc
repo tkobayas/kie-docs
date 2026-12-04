@@ -20,7 +20,6 @@
 :DECISION_SERVICES: Developing decision services with {PRODUCT}
 :PROCESS_SERVICES: Developing process services with {PRODUCT}
 :CONFIGURING_KOGITO: Configuring {PRODUCT} supporting services and runtime capabilities
-:ORCHESTRATING_SERVICES: Orchestrating microservices with Serverless Workflow in {PRODUCT}
 
 :OPENSHIFT: OpenShift
 :URL_COMPONENT_OPENSHIFT: openshift
@@ -35,7 +34,6 @@
 :URL_DECISION_SERVICES: xref:dmn/chap-kogito-using-dmn-models
 :URL_PROCESS_SERVICES: xref:bpmn/chap-kogito-developing-process-services
 :URL_CONFIGURING_KOGITO: xref:configuration/chap-kogito-configuring
-:URL_ORCHESTRATING_SERVICES: xref:serverless/chap-kogito-orchestrating-serverless
 
 // Tooling names
 :CHROME_EXTENSION: Apache KIE™ BPMN, DMN & Test Scenario Editors for GitHub

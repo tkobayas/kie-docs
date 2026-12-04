@@ -120,6 +120,8 @@ Spreadsheet decision tables (XLS or XLSX) require two key areas that define rule
 
 TIP: File extension must end in either `.drl.xls`, `.drl.xlsx`, or `.drl.csv`.
 
+NOTE: For a CSV decision table, also add a properties file with the same name plus the `.properties` suffix in the same folder, and set the decision table type to `CSV` in it. For example, for `MyRules.drl.csv`, create `MyRules.drl.csv.properties` with the content `drools.dt.type=CSV`.
+
 IMPORTANT: For each {PRODUCT} project, try to include only one spreadsheet of decision tables, containing all necessary `RuleTable` definitions. Although you can include separate decision table spreadsheets, including multiple spreadsheets in the same project package can cause compilation errors from conflicting `RuleSet` or `RuleTable` attributes and is therefore not recommended.
 
 Refer to the following sample spreadsheet as you define your decision table:
@@ -401,7 +403,7 @@ Example: `NO-LOOP true`
 
 |`AGENDA-GROUP`
 |G
-|A string identifying an agenda group to which you want to assign the rule. Agenda groups allow you to partition the agenda to provide more execution control over groups of rules. Only rules in an agenda group that has acquired a focus are able to be activated.
+|A string identifying an agenda group to which you want to assign the rule. Agenda groups allow you to partition the agenda to provide more execution control over groups of rules. Only rules in an agenda group that has acquired a focus are able to be activated. This legacy attribute applies only to rules that are not part of a rule unit. For rule units, use separate rule units instead.
 
 Example: `AGENDA-GROUP "GroupName"`
 
@@ -443,7 +445,7 @@ Example: `LOCK-ON-ACTIVE true`
 
 |`RULEFLOW-GROUP`
 |R
-|A string identifying a rule flow group. In rule flow groups, rules can fire only when the group is activated by the associated rule flow.
+|A string identifying a rule flow group. In rule flow groups, rules can fire only when the group is activated by the associated rule flow. This legacy attribute applies only to rules that are not part of a rule unit. For rule units, use separate rule units instead.
 
 Example: `RULEFLOW-GROUP "GroupName"`
 |===
