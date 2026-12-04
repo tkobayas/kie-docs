@@ -423,13 +423,13 @@ Example: `DURATION 10000`
 |T
 |A string identifying either `int` (interval) or `cron` timer definitions for scheduling the rule.
 
-Example: `TIMER "*/5 * * * *"`  (every 5 minutes)
+Example: `TIMER cron:0 0/5 * * * ?`  (every 5 minutes)
 
-|`CALENDAR`
+|`CALENDARS`
 |E
 |A calendar definition for scheduling the rule.
 
-Example: `CALENDAR "* * 0-7,18-23 ? * *"`  (exclude non-business hours)
+Example: `CALENDARS "weekday"`  (a calendar registered in the KIE session with the name `weekday`)
 
 |`AUTO-FOCUS`
 |F
